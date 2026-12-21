@@ -140,6 +140,9 @@ void XRSRadioComponent::register_binary_sensor(
     case XRS_BIN_POWER_LOW:
       this->bin_power_low_ = sensor;
       break;
+    case XRS_BIN_SCANNING:
+      this->bin_scanning_ = sensor;
+      break;
   }
 }
 
@@ -795,6 +798,7 @@ void XRSRadioComponent::handle_plus_wgscan_(const std::string& payload) {
   this->scanning_ = (enabled != 0);
 
   if (this->sw_scan_ != nullptr) this->sw_scan_->publish_state(this->scanning_);
+  if (this->bin_scanning_ != nullptr) this->bin_scanning_->publish_state(this->scanning_);
 }
 
 void XRSRadioComponent::handle_plus_wgdup_(const std::string& payload) {
@@ -1181,6 +1185,7 @@ void XRSRadioComponent::publish_all_state_() {
 
   // Switch-based booleans
   if (this->sw_scan_ != nullptr) this->sw_scan_->publish_state(this->scanning_);
+  if (this->bin_scanning_ != nullptr) this->bin_scanning_->publish_state(this->scanning_);
   if (this->sw_duplex_ != nullptr)
     this->sw_duplex_->publish_state(this->duplex_enabled_);
   if (this->sw_silent_memory_ != nullptr)
