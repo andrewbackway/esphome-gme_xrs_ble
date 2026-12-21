@@ -2,6 +2,7 @@
 
 #include <string>
 #include <cstddef>
+#include <cstdint>
 #include "esphome/core/defines.h"
 
 namespace esphome {
